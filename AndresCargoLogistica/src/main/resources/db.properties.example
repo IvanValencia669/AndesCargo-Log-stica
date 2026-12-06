@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/andescargo_db?serverTimezone=UTC
+db.user=root
+db.password=
