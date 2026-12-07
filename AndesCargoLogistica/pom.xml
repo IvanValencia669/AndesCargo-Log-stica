@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>AndresCargoLogistica</artifactId>
+    <artifactId>AndesCargoLogistica</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>AndresCargoLogistica</name>
+    <name>AndesCargoLogistica</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -66,7 +66,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.andrescargologistica/com.example.andrescargologistica.HelloApplication
+                                com.example.andescargologistica/com.example.andescargologistica.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

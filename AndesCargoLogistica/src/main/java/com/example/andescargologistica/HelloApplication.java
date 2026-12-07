@@ -1,4 +1,4 @@
-package com.example.andrescargologistica;
+package com.example.andescargologistica;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
