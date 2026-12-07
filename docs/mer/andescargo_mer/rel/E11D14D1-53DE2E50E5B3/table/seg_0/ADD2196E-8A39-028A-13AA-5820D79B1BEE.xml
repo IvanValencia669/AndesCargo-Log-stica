@@ -1,0 +1,60 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="ADD2196E-8A39-028A-13AA-5820D79B1BEE" name="TIPO_DESPACHO">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>7B6472FE-21A3-4C2C-3826-D1311C18DD48</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tipo" id="761599B3-754E-DC2D-33F9-3BFCB1E1A8A8">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>98018E35-1671-9E2E-A094-751C11B3D349</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="628006B4-1506-FE5B-E4D0-C2D8D9A7F9DF">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>C958E9AF-40F6-EADF-999C-9CA78D0D523E</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="AFC8D78B-A500-5134-CB83-FA56040455BD" name="pk_tipo_despacho">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>458153F1-A06E-7B9F-6AED-3752A1D277A8</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="761599B3-754E-DC2D-33F9-3BFCB1E1A8A8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="4F2319CD-B6C2-DC36-23A7-59C29BA1EC21" name="uq_tipo_despacho_descripcion">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>0C2C0B0B-A1B3-6693-AF76-0CF7BD15C022</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="628006B4-1506-FE5B-E4D0-C2D8D9A7F9DF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

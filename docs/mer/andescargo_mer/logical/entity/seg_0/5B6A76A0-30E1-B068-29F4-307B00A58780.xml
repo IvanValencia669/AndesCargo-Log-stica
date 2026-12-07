@@ -1,0 +1,207 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="5B6A76A0-30E1-B068-29F4-307B00A58780" name="DESPACHO">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:10:25 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="0113D2C6-B7DF-C058-C820-7662AE6E4DAE">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:10:36 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo" id="C6B1F140-981F-AEDC-6691-7F6FC8DA2EEB">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:11:14 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="descripcion_carga" id="F065D541-3DA0-402A-C74E-129A1936CEBE">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:30:35 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>200</dataTypeSize>
+<ownDataTypeParameters>200,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ciudad_destino" id="6867398D-160E-5B90-8D48-3CEF34AC1EB7">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:31:14 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80</dataTypeSize>
+<ownDataTypeParameters>80,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="peso_kg" id="F6182201-2AD2-9687-9107-EFC10743EE6B">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:31:51 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="536D5721-F895-053C-61B4-19A145FD7E4C">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:32:21 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="plazo_max_horas" id="4648843B-BFE7-F229-2A50-A67FEF5008E7">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:32:59 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="seguro_carga_fragil" id="D34E250C-B48D-4131-A3EF-5C6E8E4F0653">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:33:35 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="temperatura_requerida" id="43D6C962-1754-C108-7428-26736D0269DD">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:34:24 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+</Attribute>
+<Attribute name="monitoreo_termico_activo" id="FF6C0722-746B-3E99-A174-0C7D1FF3890B">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:34:55 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id1" id="A9FCBA74-43DC-D5DB-356A-FBAC889515F5">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:36:17 UTC</createdTime>
+<generatorID>7EA5DE45-81AB-F305-9D8D-7393F2283F2B</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<referedAttribute>0481B04E-4620-B720-0F3C-BA1C189DEAA7</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_tipo" id="CC1C0959-7C6B-9236-D17D-B0C8AF6F6B8F">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:57:36 UTC</createdTime>
+<generatorID>4FD43460-2B25-59A1-4E40-1FC469234113</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<referedAttribute>98018E35-1671-9E2E-A094-751C11B3D349</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="F89283F3-9BE2-1052-0D7D-AF9E6701624D" name="DESPACHO PK">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:10:41 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>0113D2C6-B7DF-C058-C820-7662AE6E4DAE</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="0C067556-A33A-9912-271E-807A328B4016" name="uq_despacho_codigo">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:12:33 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<newElementsIDs>C6B1F140-981F-AEDC-6691-7F6FC8DA2EEB</newElementsIDs>
+<usedAttributes>
+<attributeRef>C6B1F140-981F-AEDC-6691-7F6FC8DA2EEB</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

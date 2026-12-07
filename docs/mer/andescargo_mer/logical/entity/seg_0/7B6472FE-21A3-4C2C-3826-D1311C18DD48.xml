@@ -1,0 +1,70 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="7B6472FE-21A3-4C2C-3826-D1311C18DD48" name="TIPO_DESPACHO">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 21:54:29 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_tipo" id="98018E35-1671-9E2E-A094-751C11B3D349">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 21:55:03 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="descripcion" id="C958E9AF-40F6-EADF-999C-9CA78D0D523E">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 21:56:01 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="458153F1-A06E-7B9F-6AED-3752A1D277A8" name="TIPO_DESPACHO PK">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 21:55:52 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>98018E35-1671-9E2E-A094-751C11B3D349</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="0C2C0B0B-A1B3-6693-AF76-0CF7BD15C022" name="uq_tipo_despacho_descripcion">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:25:37 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<newElementsIDs>C958E9AF-40F6-EADF-999C-9CA78D0D523E</newElementsIDs>
+<usedAttributes>
+<attributeRef>C958E9AF-40F6-EADF-999C-9CA78D0D523E</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
