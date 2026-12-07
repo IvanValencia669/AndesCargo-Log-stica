@@ -1,0 +1,84 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B9183497-B2DD-18B5-B386-CBCC296161B8" name="CLIENTE">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>99C0DD96-F657-4210-C0C1-4B2B51DD4A57</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="E3A59EFF-1D39-AF2E-7D67-D11200294F8F">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>0481B04E-4620-B720-0F3C-BA1C189DEAA7</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="rut" id="03FD7FB3-0A1B-F71E-5ABF-1EC051F2C7D1">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>BC2A8B8C-BC90-0FA3-4806-1FC10B01F112</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<ownDataTypeParameters>12,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_completo" id="F29F6B4C-FDC1-57F8-CAD3-AEEA1BC9E268">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>74C9166B-92F6-CE4C-0743-605E832F9B04</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="0AD2CF1E-09A1-03DE-4405-5C2FE9A397AF">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>EE05A47E-A642-3C16-4DF6-2DE4E135E24A</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="8C812DF0-1794-E11F-B150-DDD20BC52CA9" name="pk_cliente">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>AEFBDA61-9215-57E9-3177-169B896296B5</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E3A59EFF-1D39-AF2E-7D67-D11200294F8F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="22D749E4-A063-54AE-BFA0-FA61DBB72E04" name="uq_cliente_rut">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 23:03:42 UTC</createdTime>
+<generatorID>D14C907D-F8F6-67DE-BA4A-0BF2F6E105DA</generatorID>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="03FD7FB3-0A1B-F71E-5ABF-1EC051F2C7D1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

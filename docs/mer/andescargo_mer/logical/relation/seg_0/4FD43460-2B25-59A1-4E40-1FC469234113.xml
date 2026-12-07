@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="tipo_relacion_despacho" directorySegmentName="seg_0" id="4FD43460-2B25-59A1-4E40-1FC469234113">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 22:57:36 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<engineerTo>
+<item key="E11D14D1-19B7-D605-E1CA-53DE2E50E5B3" value="true"/>
+</engineerTo>
+<sourcePk>458153F1-A06E-7B9F-6AED-3752A1D277A8</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>7B6472FE-21A3-4C2C-3826-D1311C18DD48</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>5B6A76A0-30E1-B068-29F4-307B00A58780</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

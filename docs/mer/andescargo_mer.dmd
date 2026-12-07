@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="andescargo_mer" id="A60C10E5-E029-BB3D-809C-4796365CB57E" version="3.5">
+<createdBy>lcsvlca</createdBy>
+<createdTime>2026-12-06 21:54:11 UTC</createdTime>
+<ownerDesignName>andescargo_mer</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>A60C10E5-E029-BB3D-809C-4796365CB57E</designId>
+</OSDM_Design>
