@@ -1,4 +1,4 @@
-package com.example.andescargologistica;
+package com.example.andescargologistica.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
