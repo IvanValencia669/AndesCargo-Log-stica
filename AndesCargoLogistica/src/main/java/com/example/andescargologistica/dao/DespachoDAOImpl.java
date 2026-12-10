@@ -1,7 +1,6 @@
 package com.example.andescargologistica.dao;
 
 import com.example.andescargologistica.conexion.ConexionBD;
-import com.example.andescargologistica.model.Cliente;
 import com.example.andescargologistica.model.Despacho;
 import com.example.andescargologistica.model.DespachoExpres;
 import com.example.andescargologistica.model.DespachoRefrigerado;
@@ -17,9 +16,6 @@ import java.util.List;
 
 public class DespachoDAOImpl implements DespachoDAO {
 
-    public static final int TIPO_EXPRES = 1;
-    public static final int TIPO_REFRIGERADO = 2;
-
     private static final String SQL_INSERT = """
             INSERT INTO despacho (
                 codigo, id_tipo, id_cliente, descripcion_carga, ciudad_destino,
@@ -28,14 +24,28 @@ public class DespachoDAOImpl implements DespachoDAO {
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
+    private static final String SQL_UPDATE = """
+            UPDATE despacho
+            SET id_cliente = ?, descripcion_carga = ?, ciudad_destino = ?, peso_kg = ?,
+                plazo_max_horas = ?, seguro_carga_fragil = ?,
+                temperatura_requerida = ?, monitoreo_termico_activo = ?
+            WHERE codigo = ?
+            """;
+
     private static final String SQL_SELECT_ALL = """
-            SELECT d.id, d.codigo, d.id_tipo, d.id_cliente, d.descripcion_carga,
-                   d.ciudad_destino, d.peso_kg, d.estado, d.plazo_max_horas,
-                   d.seguro_carga_fragil, d.temperatura_requerida, d.monitoreo_termico_activo,
-                   c.rut AS cliente_rut, c.nombre_completo AS cliente_nombre, c.telefono AS cliente_telefono
-            FROM despacho d
-            INNER JOIN cliente c ON d.id_cliente = c.id
-            ORDER BY d.id DESC
+            SELECT id, codigo, id_tipo, id_cliente, descripcion_carga,
+                   ciudad_destino, peso_kg, estado, plazo_max_horas,
+                   seguro_carga_fragil, temperatura_requerida, monitoreo_termico_activo
+            FROM despacho
+            ORDER BY id DESC
+            """;
+
+    private static final String SQL_SELECT_BY_CODIGO = """
+            SELECT id, codigo, id_tipo, id_cliente, descripcion_carga,
+                   ciudad_destino, peso_kg, estado, plazo_max_horas,
+                   seguro_carga_fragil, temperatura_requerida, monitoreo_termico_activo
+            FROM despacho
+            WHERE codigo = ?
             """;
 
     private static final String SQL_UPDATE_ESTADO =
@@ -100,6 +110,67 @@ public class DespachoDAOImpl implements DespachoDAO {
                 throw new PersistenciaException("Error de integridad al guardar el despacho (código duplicado o cliente inexistente).", e);
             }
             throw new PersistenciaException("Error al insertar el despacho: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void actualizar(Despacho despacho) throws PersistenciaException {
+        if (despacho == null) {
+            throw new PersistenciaException("El despacho no puede ser nulo.");
+        }
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
+
+            ps.setInt(1, despacho.getIdCliente());
+            ps.setString(2, despacho.getDescripcionCarga());
+            ps.setString(3, despacho.getCiudadDestino());
+            ps.setDouble(4, despacho.getPesoKg());
+
+            if (despacho instanceof DespachoExpres expres) {
+                ps.setInt(5, expres.getPlazoMaxHoras());
+                ps.setBoolean(6, expres.isSeguroCargaFragil());
+                ps.setNull(7, Types.DECIMAL);
+                ps.setNull(8, Types.BOOLEAN);
+            } else if (despacho instanceof DespachoRefrigerado refrigerado) {
+                ps.setNull(5, Types.INTEGER);
+                ps.setNull(6, Types.BOOLEAN);
+                ps.setDouble(7, refrigerado.getTemperaturaRequerida());
+                ps.setBoolean(8, refrigerado.isMonitoreoTermicoActivo());
+            } else {
+                throw new PersistenciaException("Tipo de despacho no soportado: " + despacho.getClass().getSimpleName());
+            }
+
+            ps.setString(9, despacho.getCodigo());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró un despacho con el código " + despacho.getCodigo() + ".");
+            }
+        } catch (SQLException e) {
+            if ("23000".equals(e.getSQLState())) {
+                throw new PersistenciaException("Error de integridad al actualizar el despacho (cliente inexistente o datos incompatibles).", e);
+            }
+            throw new PersistenciaException("Error al actualizar el despacho: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Despacho buscarPorCodigo(String codigo) throws PersistenciaException {
+        if (codigo == null || codigo.isBlank()) {
+            return null;
+        }
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_SELECT_BY_CODIGO)) {
+
+            ps.setString(1, codigo.trim().toUpperCase());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapearDespacho(rs) : null;
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar el despacho por código: " + e.getMessage(), e);
         }
     }
 
@@ -212,14 +283,8 @@ public class DespachoDAOImpl implements DespachoDAO {
     }
 
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
-        Cliente cliente = new Cliente(
-                rs.getString("cliente_rut"),
-                rs.getString("cliente_nombre"),
-                rs.getString("cliente_telefono")
-        );
-        cliente.setId(rs.getInt("id_cliente"));
-
         String codigo = rs.getString("codigo");
+        int idCliente = rs.getInt("id_cliente");
         String descripcionCarga = rs.getString("descripcion_carga");
         String ciudadDestino = rs.getString("ciudad_destino");
         double pesoKg = rs.getDouble("peso_kg");
@@ -230,14 +295,14 @@ public class DespachoDAOImpl implements DespachoDAO {
             int plazoMaxHoras = rs.getInt("plazo_max_horas");
             boolean seguroCargaFragil = rs.getBoolean("seguro_carga_fragil");
             despacho = new DespachoExpres(
-                    codigo, cliente, descripcionCarga, ciudadDestino,
+                    codigo, idCliente, descripcionCarga, ciudadDestino,
                     pesoKg, plazoMaxHoras, seguroCargaFragil
             );
         } else if (idTipo == TIPO_REFRIGERADO) {
             double temperaturaRequerida = rs.getDouble("temperatura_requerida");
             boolean monitoreoTermicoActivo = rs.getBoolean("monitoreo_termico_activo");
             despacho = new DespachoRefrigerado(
-                    codigo, cliente, descripcionCarga, ciudadDestino,
+                    codigo, idCliente, descripcionCarga, ciudadDestino,
                     pesoKg, temperaturaRequerida, monitoreoTermicoActivo
             );
         } else {
