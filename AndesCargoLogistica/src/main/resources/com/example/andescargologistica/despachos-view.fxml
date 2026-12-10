@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.andescargologistica.controller.DespachosController">
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoTipoDespacho" />
+    </fx:define>
+
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Label text="Gestión de Despachos"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #111827;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblCupoExpres" text="Exprés activos: 0 / 5"
+                       style="-fx-background-color: #dbeafe; -fx-text-fill: #1e40af; -fx-padding: 4 10 4 10; -fx-background-radius: 12; -fx-font-weight: bold;" />
+                <Label fx:id="lblCupoRefrigerado" text="Refrigerados activos: 0 / 4"
+                       style="-fx-background-color: #e0f2fe; -fx-text-fill: #075985; -fx-padding: 4 10 4 10; -fx-background-radius: 12; -fx-font-weight: bold;" />
+            </children>
+        </HBox>
+
+        <VBox spacing="10.0"
+              style="-fx-background-color: white; -fx-border-color: #d1d5db; -fx-border-radius: 6; -fx-background-radius: 6;">
+            <padding>
+                <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="18.0">
+                    <children>
+                        <Label text="Tipo de despacho:" style="-fx-font-weight: bold;" />
+                        <RadioButton fx:id="rbExpres" mnemonicParsing="false" onAction="#onCambiarTipoDespacho"
+                                     selected="true" text="Despacho Exprés" toggleGroup="$grupoTipoDespacho" />
+                        <RadioButton fx:id="rbRefrigerado" mnemonicParsing="false" onAction="#onCambiarTipoDespacho"
+                                     text="Despacho Refrigerado" toggleGroup="$grupoTipoDespacho" />
+                    </children>
+                </HBox>
+
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="200.0" />
+                        <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="240.0" />
+                        <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="140.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Código (DSP-XXXX):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" promptText="DSP-1001"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Cliente:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308"
+                                  promptText="Seleccione un cliente..."
+                                  GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Peso (kg):" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtPesoKg" promptText="1.0 - 500.0"
+                                   GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                        <Label text="Descripción carga:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcionCarga" promptText="Detalle de los productos a transportar"
+                                   GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+
+                        <Label text="Ciudad destino:" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCiudadDestino" promptText="Ej. Valparaíso"
+                                   GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+
+                <Separator />
+
+                <HBox spacing="16.0">
+                    <children>
+                        <VBox fx:id="boxExpres" spacing="8.0" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #f9fafb; -fx-border-color: #e5e7eb; -fx-border-radius: 4; -fx-padding: 8;">
+                            <children>
+                                <Label text="Parámetros Despacho Exprés" style="-fx-font-weight: bold; -fx-text-fill: #1e40af;" />
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label text="Plazo máx. (2-48 h):" />
+                                        <TextField fx:id="txtPlazoMaxHoras" prefWidth="90.0" promptText="12" />
+                                        <CheckBox fx:id="chkSeguroFragil" mnemonicParsing="false"
+                                                  text="Seguro carga frágil (+$4.000)" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="boxRefrigerado" disable="true" spacing="8.0" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #f9fafb; -fx-border-color: #e5e7eb; -fx-border-radius: 4; -fx-padding: 8;">
+                            <children>
+                                <Label text="Parámetros Despacho Refrigerado" style="-fx-font-weight: bold; -fx-text-fill: #075985;" />
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label text="Temp. (-20 a 10 °C):" />
+                                        <TextField fx:id="txtTemperatura" prefWidth="90.0" promptText="-4.0" />
+                                        <CheckBox fx:id="chkMonitoreoTermico" mnemonicParsing="false"
+                                                  text="Monitoreo térmico activo (+$5.000)" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrarDespacho"
+                                text="Registrar Despacho"
+                                style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        <Button fx:id="btnActualizar" mnemonicParsing="false" onAction="#onActualizarDespacho"
+                                text="Guardar Cambios" disable="true"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white;" />
+                        <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado"
+                                text="Avanzar Estado →" disable="true"
+                                style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminarDespacho"
+                                text="Eliminar" disable="true"
+                                style="-fx-background-color: #dc2626; -fx-text-fill: white;" />
+                        <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#onLimpiarFormulario"
+                                text="Limpiar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <Label fx:id="lblMensaje" text="Ingrese los datos del despacho o seleccione un registro de la tabla."
+               style="-fx-text-fill: #374151; -fx-font-size: 13px;" wrapText="true" />
+
+        <TableView fx:id="tblDespachos" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Código" />
+                <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
+                <TableColumn fx:id="colCliente" prefWidth="185.0" text="Cliente" />
+                <TableColumn fx:id="colDescripcion" prefWidth="210.0" text="Descripción Carga" />
+                <TableColumn fx:id="colDestino" prefWidth="125.0" text="Destino" />
+                <TableColumn fx:id="colPeso" prefWidth="85.0" text="Peso (kg)" />
+                <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado" />
+                <TableColumn fx:id="colCostoTotal" prefWidth="120.0" text="Costo Total" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0"
+              style="-fx-background-color: #fefce8; -fx-border-color: #fde047; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8 12 8 12;">
+            <children>
+                <Label text="Instrucción de bodega (Rastreable):"
+                       style="-fx-font-weight: bold; -fx-text-fill: #854d0e;" />
+                <Label fx:id="lblInstruccionBodega" text="Seleccione un despacho para ver su instrucción operativa."
+                       style="-fx-text-fill: #713f12;" wrapText="true" HBox.hgrow="ALWAYS" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
