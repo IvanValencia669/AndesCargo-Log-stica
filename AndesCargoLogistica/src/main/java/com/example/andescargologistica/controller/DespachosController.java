@@ -75,7 +75,7 @@ public class DespachosController {
                 d.getValue().getCliente() != null ? d.getValue().getCliente().toString() : "ID " + d.getValue().getIdCliente()));
         colDescripcion.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getDescripcionCarga()));
         colDestino.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCiudadDestino()));
-        colPeso.setCellValueFactory(d -> new SimpleStringProperty(String.format("%.1f kg", d.getValue().getPesoKg())));
+        colPeso.setCellValueFactory(d -> new SimpleStringProperty(String.format("%.2f kg", d.getValue().getPesoKg())));
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
         colCostoTotal.setCellValueFactory(d -> new SimpleStringProperty(formatoMoneda.format(d.getValue().calcularCostoTotal())));
 
@@ -222,6 +222,7 @@ public class DespachosController {
         rbRefrigerado.setDisable(haySeleccion);
 
         if (!haySeleccion) {
+            lblInstruccionBodega.setText("Seleccione un despacho para ver su instrucción operativa.");
             return;
         }
 
@@ -265,9 +266,16 @@ public class DespachosController {
     }
 
     private double parsearDouble(String texto, String mensajeError) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException(mensajeError);
+        }
         try {
-            return Double.parseDouble(texto.trim().replace(",", "."));
-        } catch (Exception e) {
+            double valor = Double.parseDouble(texto.trim().replace(",", "."));
+            if (!Double.isFinite(valor)) {
+                throw new IllegalArgumentException(mensajeError);
+            }
+            return valor;
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(mensajeError);
         }
     }
